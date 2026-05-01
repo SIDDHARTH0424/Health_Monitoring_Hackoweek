@@ -1,0 +1,39 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.so
+.pytest_cache/
+
+# LSTM model weights (large binary — do not commit)
+Backend/models/lstm_health.keras
+Backend/models/*.h5
+
+# Environment / secrets
+.env
+*.env.local
+
+# Node
+Frontend/node_modules/
+Frontend/build/
+Frontend/.env.local
+Frontend/.env.production
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker volumes
+*.log

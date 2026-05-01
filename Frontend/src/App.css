@@ -1,0 +1,112 @@
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+}
+
+.app-main {
+  flex: 1;
+  overflow-y: auto;
+  min-width: 0;
+  position: relative;
+  padding: 32px 40px;
+  background: transparent;
+}
+
+/* Subtle glowing dot-grid background */
+.app-main::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--border) 1.5px, transparent 1.5px);
+  background-size: 32px 32px;
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* A soft sweeping light effect over the grid */
+.app-main::after {
+  content: '';
+  position: fixed;
+  top: 0; left: -100%; right: 0; bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.03), transparent);
+  width: 50%;
+  animation: scanlight 8s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes scanlight {
+  0% { left: -50%; }
+  100% { left: 150%; }
+}
+
+.app-main > * {
+  position: relative;
+  z-index: 1;
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+/* Loading state */
+.app-loading {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  color: var(--cyan);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  background: var(--bg-deep);
+  text-shadow: var(--neon-cyan);
+}
+
+.app-spinner {
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--border);
+  border-top-color: var(--cyan);
+  border-right-color: rgba(0, 212, 255, 0.5);
+  border-radius: 50%;
+  animation: spin 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+  box-shadow: var(--neon-cyan);
+}
+
+/* Common page header */
+.page-header {
+  margin-bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: var(--text);
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(255,255,255,0.1);
+}
+
+.page-sub {
+  font-size: 12px;
+  color: var(--cyan);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+/* Shared empty spinner */
+.empty-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--border);
+  border-top-color: var(--cyan);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
